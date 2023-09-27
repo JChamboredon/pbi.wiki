@@ -21,4 +21,4 @@ Leverage the power of python-pbi to maintain dev, test, and production workspace
 
 ### My Power BI report is corrupted!
 
-If you have manipulated a Power BI report via `python-pbi` and it gets corrupted, make sure you upload it to the Power BI service, using the steps detailed [here](https://github.com/JChamboredon/pbi/wiki/Examples#upload-a-report). Most often, the report will be readable on the service, and you can edit it manually further there, or after download it again.
+If you have manipulated a Power BI report via `python-pbi` and it gets corrupted, make sure you upload it to the Power BI service, using the steps detailed [here](https://github.com/JChamboredon/pbi/wiki/Examples#upload-a-report). Most often, the report will be readable on the service, and you can edit it further manually there, or after downloading it again.
