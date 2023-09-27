@@ -1,8 +1,36 @@
 # Interaction with Power BI service
 
+Through the python-pbi package, you can interact with the Power BI service to download and upload reports, etc.
+
+## Configuration
+
+Add all the required configuration to create the Pbi object like so:
+
+`config = {
+    'DOWNLOAD_FOLDER': './downloads/',
+    'UPLOAD_FOLDER': './upload/'
+}`
+
 ## Download a report
 
+You can download a report from the Power BI service like so:
+
+`from pbi.pbi import PowerBI
+from tests.config import config
+
+test_pbi = PowerBI(config)
+
+report = test_pbi.download(
+    'test_report',
+    test_pbi.download_folder,
+    workspace_id=<your_powerbi_workspace_id>
+)`
+
 ## Upload a report
+
+You can upload a report to the Power BI service like so:
+
+
 
 ## Change the dataset
 
