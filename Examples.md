@@ -46,6 +46,39 @@ You can upload a report to the Power BI service like so:
 
 ## Change the dataset
 
+You can save a PowerBI report with a different dataset connection. This enables automatic deployment from a development environment to the production environment for example. See an example below:
+
+    from pbi.pbi import PowerBI
+    from pbi.report import PbiReport
+    from tests.config import config
+
+    test_pbi = PowerBI(config)
+
+    # Download the report from the development workspace into an arbitrary folder
+    test_pbi.download(
+        'test_report',
+        'temp_folder',
+        workspace_id=<development_workspace_id>
+    )
+
+    # Brings the report to memory with python-pbi
+    report = PbiReport(
+        'temp_folder',
+        'test_report'
+    )
+
+    # Changes the dataset from development to production dataset
+    report.save(
+        dataset_id_from=<development_dataset_id>,
+        dataset_id_to=<production_dataset_id>,
+    )
+
+    # Uploads the contents of the folder to the production workspace
+    test_pbi.upload(
+        'temp_folder',
+        workspace_id=<production_workspace_id>
+    )
+
 # Handling the report in Python
 
 ## Opening a report
