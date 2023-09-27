@@ -1,10 +1,10 @@
 # Interaction with Power BI service
 
-Through the python-pbi package, you can interact with the Power BI service to download and upload reports, etc.
+Through the `python-pbi` package, you can interact with the Power BI service to download and upload reports, etc.
 
 ## Configuration
 
-Add all the required configuration to create the Pbi object like so:
+Add all the required configuration to create the [`Pbi`](https://github.com/JChamboredon/pbi/wiki/Objects#pbi) object like so:
 
     config = {
         'DOWNLOAD_FOLDER': './downloads/',
@@ -81,9 +81,28 @@ You can save a PowerBI report with a different dataset connection. This enables 
 
 # Handling the report in Python
 
+As already introduced above, the `python-pbi` package enables to create Python [`PbiReport`](https://github.com/JChamboredon/pbi/wiki/Objects#report) objects to manipulate them.
+
 ## Opening a report
 
+Assume you have a Power BI report named `test_report.pbix` in the folder `test_folder`. You can bring this file to memory as a Python [`PbiReport`](https://github.com/JChamboredon/pbi/wiki/Objects#report) object using the commands below:
+
+    from pbi.report import PbiReport
+
+    report = PbiReport(
+        'test_folder',
+        'test_report'
+    )
+
+**_NB:_** At this stage, the Power BI report is accessible in memory. Please check the [`PbiReport`](https://github.com/JChamboredon/pbi/wiki/Objects#report) section for a more detailed description.
+
 ## Saving a report
+
+Assume you have a `PbiReport` object in memory named `report`. After [manipulating](https://github.com/JChamboredon/pbi/wiki/Examples#manipulating-the-report-layout) it, you can easily save it via the command below:
+
+    report.save()
+
+**_NB:_** The `save` method also allows to [change the dataset connection](https://github.com/JChamboredon/pbi/wiki/Examples#change-the-dataset) if needed.
 
 # Maintenance support
 
