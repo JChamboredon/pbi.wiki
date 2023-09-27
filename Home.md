@@ -16,3 +16,9 @@ Copy headers from the landing page to the rest of pages in a report. Copy pages 
 
 ### Control different environments
 Leverage the power of python-pbi to maintain dev, test, and production workspaces for your Power BI reports. Update the datasets used in the report to match the required dev, test, or production environment as you publish. Hide WIP visuals in production, or replace them by some placeholder message. Update sensitive hyperlinks during deployment to production only to prevent exposure in lower environments. 
+
+## FAQ
+
+### My Power BI report is corrupted!
+
+If you have manipulated a Power BI report via `python-pbi` and it gets corrupted, make sure you upload it to the Power BI service, using the steps detailed [here](https://github.com/JChamboredon/pbi/wiki/Examples#upload-a-report). Most often, the report will be readable on the service, and you can edit it manually further there, or after download it again.
