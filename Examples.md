@@ -1,6 +1,6 @@
 # Interaction with Power BI service
 
-Through the `python-pbi` package, you can interact with the Power BI service to download and upload reports, etc.
+Through the `python-pbi` package, you can interact with the Power BI service to download and upload reports, etc. This will require the [Power BI Powershell](https://www.c-sharpcorner.com/article/install-power-bi-powershell-in-your-windows-machine/).
 
 ## Configuration
 
@@ -13,7 +13,7 @@ Add all the required configuration to create the [`Pbi`](https://github.com/JCha
 
 ## Download a report
 
-You can download a report from the Power BI service like so:
+You can download a report from the Power BI service (providing you have installed the [Power BI Powershell](https://www.c-sharpcorner.com/article/install-power-bi-powershell-in-your-windows-machine/)) like so:
 
     from pbi.pbi import PowerBI
     from tests.config import config
@@ -30,7 +30,7 @@ _**NB:**_ Power BI service will ask you to authenticate and download all reports
 
 ## Upload a report
 
-You can upload a report to the Power BI service like so:
+You can upload a report to the Power BI service (providing you have installed the [Power BI Powershell](https://www.c-sharpcorner.com/article/install-power-bi-powershell-in-your-windows-machine/)) like so:
 
     from pbi.pbi import PowerBI
     from tests.config import config
@@ -125,6 +125,8 @@ You can save a PowerBI report with a different dataset connection. This enables 
         test_pbi.upload_folder,
         workspace_id=<production_workspace_id>
     )
+
+**_NB:_** For downloading and uploading, the script above assumes you have installed the [Power BI Powershell](https://www.c-sharpcorner.com/article/install-power-bi-powershell-in-your-windows-machine/).
 
 # Maintenance support
 
