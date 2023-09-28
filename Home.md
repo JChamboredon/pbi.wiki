@@ -1,8 +1,10 @@
 # Power BI manipulation via Python
 
+Power BI files are none other than .zip files which extension has been changed to .pbix. Unzipping a Power BI file to manipulate its contents used to result in a _corrupted_ Power BI file:
+
 ![image](https://github.com/JChamboredon/pbi/assets/70932070/26fc21a9-7ea1-4781-81a0-db6b8739485a)
 
-Power BI files are none other than .zip files which extension has been changed to .pbix. Unzipping a Power BI file to manipulate its contents used to result in a _corrupted_ Power BI file. **Not anymore!**
+**Not anymore!**
 
 ## `python-pbi`
 Introducing `python-pbi`, a Python package available on [PyPI](https://pypi.org/project/python-pbi/), to manipulate Power BI files via Python scripts without corrupting them. Download a report, update as required, and upload back to the Power BI service, without opening the service itself or the Power BI desktop app.
