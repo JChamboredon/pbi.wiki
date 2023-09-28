@@ -215,9 +215,9 @@ Apart from saving valuable effort, automating [download](https://github.com/JCha
 ### Quality and consistency
 
 You can build your own `CustomPbiReport` class and incorporate inside the `save` method some of the examples above to ensure consistency of visuals and higher quality overall:
-* [slicer formatting](https://github.com/JChamboredon/pbi/wiki/Examples#manipulating-slicers)
-* [keep layer order](https://github.com/JChamboredon/pbi/wiki/Examples#updating-the-keep-layer-order-attribute)
-* [headers](https://github.com/JChamboredon/pbi/wiki/Examples#disabling-headers)
+* [slicer formatting](https://github.com/JChamboredon/pbi/wiki/Examples#manipulating-slicers),
+* [keep layer order](https://github.com/JChamboredon/pbi/wiki/Examples#updating-the-keep-layer-order-attribute),
+* [headers](https://github.com/JChamboredon/pbi/wiki/Examples#disabling-headers)...
 
 ### Changing the dataset
 
