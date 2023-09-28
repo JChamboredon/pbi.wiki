@@ -85,49 +85,6 @@ You can easily copy a Power BI report to a new location by using the `copy` meth
     )
     new_report.save()
 
-## Change the dataset
-
-You can save a PowerBI report with a different dataset connection. This enables automatic deployment from a development environment to the production environment for example. See an example below:
-
-    from pbi.pbi import PowerBI
-    from pbi.report import PbiReport
-    from tests.config import config
-
-    test_pbi = PowerBI(config)
-
-    # Download the report from the development workspace into an arbitrary folder
-    test_pbi.download(
-        'test_report',
-        test_pbi.download_folder,
-        workspace_id=<development_workspace_id>
-    )
-
-    # Brings the report to memory with python-pbi
-    dev_report = PbiReport(
-        'temp_folder',
-        'test_report'
-    )
-
-    # Copies the report to the upload location with the production name
-    prod_report = dev_report.copy(
-        new_name='report',
-        new_folder=test_pbi.upload_folder
-    )
-
-    # Changes the dataset from development to production dataset
-    prod_report.save(
-        dataset_id_from=<development_dataset_id>,
-        dataset_id_to=<production_dataset_id>,
-    )
-
-    # Uploads the contents of the folder to the production workspace
-    test_pbi.upload(
-        test_pbi.upload_folder,
-        workspace_id=<production_workspace_id>
-    )
-
-**_NB:_** For downloading and uploading, the script above assumes you have installed the [Power BI Powershell](https://www.c-sharpcorner.com/article/install-power-bi-powershell-in-your-windows-machine/).
-
 # Maintenance support
 
 Some Power BI implementation might make the report structure more complex than needed. Here are a couple of ways to simplify the reports automatically. 
@@ -183,22 +140,128 @@ Have you ever tried copying complex pages from one Power BI report to another? I
 
 # Manipulating the report layout
 
+The overall structure of the report layout is explained in more details in the [object](https://github.com/JChamboredon/pbi/wiki/Objects#layout) section.
+
 ## Copying visuals
 
-## Copying pages
+To copy visuals (duplicating, or copying from one page to another, even from a different report), you will have to select the required visuals and ad them onto the appropriate page. Assuming you have a report with a 'Home Page' and a 'Page 1', below is an example copying a group of visuals (called header), as well as buttons:
 
-## Replacing visuals by some placeholder message
+    # Selecting the pages
+    home_page = report.get_page('Home')
+    page1 = report.get_page('Page 1')
+
+    # Selecting the header group of visuals and adding it onto the other page
+    header = home_page.get_visual_group('Header')
+    added_header = page1.add_visuals(header)
+
+    # Selecting all visuals containing the string 'Button' and adding them onto the other page
+    buttons = home_page.get_visuals('Button')
+    added_buttons = page1.add_visuals(buttons)
 
 ## Formatting
 
-### Hiding visuals
+The [objects](https://github.com/JChamboredon/pbi/wiki/Objects) exposed within the `PbiReport` allow to manipulate the visuals, filters, etc.
+
+### Hiding visuals and pages
+
+To hide a visual or a page, you can use the `hide` method:
+
+    page_to_hide = report.get_page(<page_to_hide_name>)
+    page_to_hide.hide()
+
+    visual_to_hide = page.get_visuals(<visual_to_hide_name>)[0]
+    visual_to_hide.hide()
 
 ### Updating font
 
+The font is exposed inside the [`config`](https://github.com/JChamboredon/pbi/wiki/Objects#config) object of a visual. You can for example use the command below to set the title font size:
+
+    title = home_page.get_visuals('Awesome title')[0]
+    title['config']['singleVisual']['objects']['general'][0]['properties']['paragraphs'][0]['textRuns'][0]['textStyle']['fontSize'] = '20pt'
+
 ### Manipulating slicers
 
-### Manipulating report filters
+Power BI slicers (often shown as dropdowns) have several options that might become inconsistent within a report if developers are not given clear guidelines (whether to use CTRL for multiselect, add a search option, select all, etc.). Try some of the commands below.
+
+    report.update_multiselect()
+    report.add_search()
+
+**_NB:_** The commands above will print the number of updates for each page in the report.
 
 ### Updating the 'keep layer order' attribute
 
+The 'keep layer order' attribute can be very annoying, as a report user can bring visuals to the front by clicking by mistake around the report, thus hiding other visuals. We can set this attribute to `true` automatically to prevent his behaviour by running the command below on the report itself:
+
+    report.update_keep_layer_oder()
+
+**_NB:_** The command above will print the number of updates for each page in the report.
+ 
 ### Disabling headers
+
+Headers can also be very annoying for the report end users, especially when they appear for irrelevant visuals (shapes, etc.). We can deactivate headers by running the command below on the report itself:
+
+    report.disable_headers(
+        types_to_filter=['shape', 'textbox']
+    )
+
+**_NB:_** The command above will print the number of updates for each page in the report.
+
+### Manipulating report filters
+
+## Automatic deployment to production
+
+Apart from saving valuable effort, automating [download](https://github.com/JChamboredon/pbi/wiki/Examples#download-a-report) and [upload](https://github.com/JChamboredon/pbi/wiki/Examples#upload-a-report) can also allow for seamless deployment from development environment to test or production.
+
+### Quality and consistency
+
+You can build your own `CustomPbiReport` class and incorporate inside the `save` method some of the examples above to ensure consistency of visuals and higher quality overall:
+* [slicer formatting](https://github.com/JChamboredon/pbi/wiki/Examples#manipulating-slicers)
+* [keep layer order](https://github.com/JChamboredon/pbi/wiki/Examples#updating-the-keep-layer-order-attribute)
+* [headers](https://github.com/JChamboredon/pbi/wiki/Examples#disabling-headers)
+
+### Changing the dataset
+
+You can save a PowerBI report with a different dataset connection. This enables automatic deployment from a development environment to the production environment for example. See an example below:
+
+    from pbi.pbi import PowerBI
+    from pbi.report import PbiReport
+    from tests.config import config
+
+    test_pbi = PowerBI(config)
+
+    # Download the report from the development workspace into an arbitrary folder
+    test_pbi.download(
+        'test_report',
+        test_pbi.download_folder,
+        workspace_id=<development_workspace_id>
+    )
+
+    # Brings the report to memory with python-pbi
+    dev_report = PbiReport(
+        'temp_folder',
+        'test_report'
+    )
+
+    # Copies the report to the upload location with the production name
+    prod_report = dev_report.copy(
+        new_name='report',
+        new_folder=test_pbi.upload_folder
+    )
+
+    # Changes the dataset from development to production dataset
+    prod_report.save(
+        dataset_id_from=<development_dataset_id>,
+        dataset_id_to=<production_dataset_id>,
+    )
+
+    # Uploads the contents of the folder to the production workspace
+    test_pbi.upload(
+        test_pbi.upload_folder,
+        workspace_id=<production_workspace_id>
+    )
+
+**_NB:_** For downloading and uploading, the script above assumes you have installed the [Power BI Powershell](https://www.c-sharpcorner.com/article/install-power-bi-powershell-in-your-windows-machine/).
+
+### Replacing WIP visuals by some placeholder message
+
+### WIP mobile report
