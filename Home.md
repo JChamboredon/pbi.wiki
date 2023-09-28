@@ -1,5 +1,7 @@
 # Power BI manipulation via Python
 
+![image](https://github.com/JChamboredon/pbi/assets/70932070/26fc21a9-7ea1-4781-81a0-db6b8739485a)
+
 Power BI files are none other than .zip files which extension has been changed to .pbix. Unzipping a Power BI file to manipulate its contents used to result in a _corrupted_ Power BI file. **Not anymore!**
 
 ## `python-pbi`
