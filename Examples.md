@@ -85,7 +85,7 @@ You can easily copy a Power BI report to a new location by using the `copy` meth
     )
     new_report.save()
 
-# Maintenance support
+# Maintenance
 
 Some Power BI implementation might make the report structure more complex than needed. Here are a couple of ways to simplify the reports automatically. 
 
@@ -208,18 +208,18 @@ Headers can also be very annoying for the report end users, especially when they
 
 ### Manipulating report filters
 
-## Automatic deployment to production
+# Automatic deployment to production
 
 Apart from saving valuable effort, automating [download](https://github.com/JChamboredon/pbi/wiki/Examples#download-a-report) and [upload](https://github.com/JChamboredon/pbi/wiki/Examples#upload-a-report) can also allow for seamless deployment from development environment to test or production.
 
-### Quality and consistency
+## Quality and consistency
 
 You can build your own `CustomPbiReport` class and incorporate inside the `save` method some of the examples above to ensure consistency of visuals and higher quality overall:
 * [slicer formatting](https://github.com/JChamboredon/pbi/wiki/Examples#manipulating-slicers),
 * [keep layer order](https://github.com/JChamboredon/pbi/wiki/Examples#updating-the-keep-layer-order-attribute),
 * [headers](https://github.com/JChamboredon/pbi/wiki/Examples#disabling-headers)...
 
-### Changing the dataset
+## Changing the dataset
 
 You can save a PowerBI report with a different dataset connection. This enables automatic deployment from a development environment to the production environment for example. See an example below:
 
@@ -262,6 +262,35 @@ You can save a PowerBI report with a different dataset connection. This enables 
 
 **_NB:_** For downloading and uploading, the script above assumes you have installed the [Power BI Powershell](https://www.c-sharpcorner.com/article/install-power-bi-powershell-in-your-windows-machine/).
 
-### Replacing WIP visuals by some placeholder message
+## Replacing WIP visuals by some placeholder message
 
-### WIP mobile report
+In case you want to deploy your report to production but some charts are still under development, you can replace them by a placeholder message inside the [deployment script](https://github.com/JChamboredon/pbi/wiki/Examples#changing-the-dataset). Assuming a placeholder message is available in a [`Container`](https://github.com/JChamboredon/pbi/wiki/Objects#container) object named `placeholder_message`, you can run the script below:
+
+    page = report.get_page(<page_name_with_the_WIP_visual>)
+    wip_visual = page.get_visuals(<visual_name_under_development>)
+    page.replace_visual_by_placeholder(
+        wip_visual,
+        placeholder_message
+    )
+
+## WIP mobile report
+
+In case your report has been deployed to production as a desktop report, but you are still working on the mobile version, you can incorporate the following command in the [deployment script](https://github.com/JChamboredon/pbi/wiki/Examples#changing-the-dataset) to remove all the visuals from the mobile report (the mobile report will then show the Power BI default).
+
+    report.reset_mobile_screen()
+
+In case some pages have their mobile report fully developed, you can also include only a list of pages in the command above:
+
+    report.reset_mobile_screen(pages=['WIP Page 1', 'WIP Page 3'])
+
+You can even add a custom message to the mobile reports while they are being developed. The default message will come from a separate report, named `custom_mobile_message` in the example below.
+
+    from pbi.pbi import PbiReport
+
+    custom_message_report = PbiReport(
+        'temp_folder',
+        'custom_mobile_message'
+    )
+    report.reset_mobile_screen(
+        default_message_report=custom_message_report
+    )
