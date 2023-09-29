@@ -138,6 +138,8 @@ Have you ever tried copying complex pages from one Power BI report to another? I
 
 **_NB:_** In the example above the file `report0.pbix` was not updated, as we did not apply the `save` method to `report0`.
 
+**_NB:_** Merging reports does not currently support bringing along inserted images or custom visuals.
+
 # Manipulating the report layout
 
 The overall structure of the report layout is explained in more details in the [object](https://github.com/JChamboredon/pbi/wiki/Objects#layout) section.
@@ -161,6 +163,17 @@ To copy visuals (duplicating, or copying from one page to another, even from a d
 ## Formatting
 
 The [objects](https://github.com/JChamboredon/pbi/wiki/Objects) exposed within the `PbiReport` allow to manipulate the visuals, filters, etc.
+
+### Replacing text
+
+Sometimes, it can be useful to update some text in the whole report. An example use case is when the data model has been changed, and some columns or some data values used in the Power BI filters have been changed. You can use the method below to replace all strings matching a certain value:
+
+    report.layout.replace(
+        'old_name',
+        'new_name'
+    )
+
+_**NB:**_ The method above is **very** brutal and will replace all matchings strings in the Power BI report when exported as a json string. It might break the structure of the Power BI file resulting in errors or corrupted files. Ensure you are using precise names and use with caution.
 
 ### Hiding visuals and pages
 
@@ -261,6 +274,16 @@ You can save a PowerBI report with a different dataset connection. This enables 
     )
 
 **_NB:_** For downloading and uploading, the script above assumes you have installed the [Power BI Powershell](https://www.c-sharpcorner.com/article/install-power-bi-powershell-in-your-windows-machine/).
+
+## Protecting sensitive data
+
+It is sometimes required not to expose sensitive data to lower environments (development, test), like URLs, etc. To update such data on-the-fly while deploying to production via the [deployment script](https://github.com/JChamboredon/pbi/wiki/Examples#changing-the-dataset), you can add the few lines below:
+
+    dct = {
+        'safe_name_1': 'sensitive_name_1',
+        'safe_name_2': 'sensitive_name_2'
+    }
+    report.update_names(dct)
 
 ## Replacing WIP visuals by some placeholder message
 
