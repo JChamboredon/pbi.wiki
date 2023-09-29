@@ -166,7 +166,7 @@ The [objects](https://github.com/JChamboredon/pbi/wiki/Objects) exposed within t
 
 ### Replacing text
 
-Sometimes, it can be useful to update some text in the whole report. An example use case is when the data model has been changed, and some columns or some data values used in the Power BI filters have been changed. You can use the method below to replace all strings matching a certain value:
+Sometimes, it can be useful to replace some text in the whole report. An example use case is when the data model has been updated, and some columns or some data values used in the Power BI filters have changed as a consequence. You can use the method below to replace all strings matching a certain value:
 
     report.layout.replace(
         'old_name',
@@ -220,6 +220,14 @@ Headers can also be very annoying for the report end users, especially when they
 **_NB:_** The command above will print the number of updates for each page in the report.
 
 ### Manipulating report filters
+
+Many Power BI objects can be associated with a filter (the report itself, a page, a slicer, a visual, etc.). These are implemented in `python-pbi` using the `_PbiFilterObject` class. For each of these, you can select a filter, update its value, etc.
+
+    slicer.update_filter(<slicer_filter_name>, <prefered_default_value>)
+    page.get_filter(<page_filter_name>)
+    report.add_filters(<list_of_awesome_filters>)
+
+**_NB:_** This is still work in progress and not all filter features are currently covered.
 
 # Automatic deployment to production
 
